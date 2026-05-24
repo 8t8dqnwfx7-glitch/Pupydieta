@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dieta Keto · Plan Mensual</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #070f1c; color: #e8f5e9; font-family: Georgia, serif; min-height: 100vh; padding-bottom: 72px; }
+.page { max-width: 700px; margin: 0 auto; padding: 20px 14px; }
+.hidden { display: none !important; }
+
+.hero { display:flex; align-items:center; gap:16px; background:linear-gradient(135deg,#1b4332,#081c15); border-radius:18px; padding:18px 22px; border:1px solid #2d6a4f; margin-bottom:28px; }
+.hero-emoji { font-size:42px; }
+.hero-title { font-size:26px; font-weight:700; color:#b7e4c7; }
+.hero-sub { font-size:12px; color:#74c69d; font-family:sans-serif; margin-top:4px; }
+
+.titulo { font-size:22px; color:#b7e4c7; font-weight:700; margin-bottom:4px; }
+.sub { font-size:13px; color:#74c69d; font-family:sans-serif; line-height:1.6; margin-bottom:16px; }
+.card-lbl { font-size:11px; color:#74c69d; text-transform:uppercase; letter-spacing:1px; font-family:sans-serif; font-weight:700; margin-bottom:6px; }
+.meal-name { font-size:15px; font-weight:600; color:#e8f5e9; margin-bottom:10px; }
+.card { background:#0b1a2e; border:1px solid #1b4332; border-radius:14px; padding:16px; margin-bottom:12px; }
+.card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+
+.sem-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.sem-label { font-size:16px; font-weight:700; color:#52b788; font-family:sans-serif; border-left:4px solid #52b788; padding-left:10px; }
+.sem-block { margin-bottom:26px; }
+.grid7 { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; }
+.dia-card { background:#0b1a2e; border:1px solid #1b4332; border-radius:12px; padding:12px 10px; cursor:pointer; transition:border-color .2s; }
+.dia-card:hover { border-color:#52b788; }
+.dia-dia { font-size:10px; color:#74c69d; font-family:sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+.dia-num { font-size:12px; font-weight:700; color:#b7e4c7; margin-bottom:6px; font-family:sans-serif; }
+.dia-pill { font-size:10px; color:#a8dabd; margin-bottom:2px; font-family:sans-serif; line-height:1.3; }
+.dia-ver { font-size:10px; color:#52b788; margin-top:6px; font-family:sans-serif; }
+
+/* INGREDIENTES */
+.ing-list { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+.ing-row { display:flex; align-items:center; gap:8px; background:#060d1a; border:1px solid #2d6a4f; border-radius:10px; padding:7px 10px; }
+.ing-emoji { font-size:16px; flex-shrink:0; }
+.ing-text { flex:1; }
+.ing-name { font-size:13px; color:#b7e4c7; font-family:sans-serif; }
+.ing-qty { font-size:11px; color:#52b788; font-family:sans-serif; font-weight:700; }
+.ing-swap-btn { background:#1b4332; border:1px solid #2d6a4f; color:#74c69d; border-radius:7px; padding:4px 9px; cursor:pointer; font-size:11px; font-family:sans-serif; white-space:nowrap; flex-shrink:0; }
+.ing-swap-btn.swappable { border-color:#40916c; color:#b7e4c7; }
+
+.btn-verde { background:#1b4332; border:1px solid #40916c; color:#74c69d; border-radius:10px; padding:9px 14px; cursor:pointer; font-size:13px; font-family:sans-serif; width:100%; }
+.btn-verde:hover { background:#2d6a4f; }
+.btn-sm { background:#1b4332; border:1px solid #2d6a4f; color:#74c69d; border-radius:8px; padding:5px 11px; cursor:pointer; font-size:12px; font-family:sans-serif; }
+.btn-cambiar { background:#1b4332; border:1px solid #40916c; color:#74c69d; border-radius:8px; padding:5px 10px; cursor:pointer; font-size:12px; font-family:sans-serif; }
+.btn-copiar { background:#2d6a4f; border:none; color:#b7e4c7; border-radius:10px; padding:8px 14px; cursor:pointer; font-size:13px; font-family:sans-serif; width:100%; }
+.btn-rojo { background:none; border:1px solid #e63946; color:#e63946; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:12px; margin-top:10px; font-family:sans-serif; }
+.back-btn { background:none; border:none; color:#52b788; cursor:pointer; font-size:14px; padding:0 0 14px; font-family:sans-serif; display:block; }
+
+.add-row { display:flex; gap:8px; margin-bottom:16px; }
+.add-input { flex:1; background:#0b1a2e; border:1px solid #2d6a4f; border-radius:10px; color:#e8f5e9; padding:9px 12px; font-size:14px; font-family:sans-serif; outline:none; }
+.add-btn { background:#2d6a4f; border:none; color:#b7e4c7; border-radius:10px; width:42px; font-size:22px; cursor:pointer; }
+.empty { text-align:center; padding:40px 0; color:#74c69d; font-family:sans-serif; }
+.cesta-row { display:flex; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid #1b4332; }
+.chk { background:none; border:none; color:#52b788; cursor:pointer; font-size:18px; padding:0; }
+.cesta-name { flex:1; font-size:14px; font-family:sans-serif; }
+.cesta-qty { font-size:12px; color:#74c69d; font-family:sans-serif; font-style:italic; }
+.del-btn { background:none; border:none; color:#e63946; opacity:.5; cursor:pointer; font-size:14px; padding:0; }
+.divider { font-size:11px; color:#52b788; text-transform:uppercase; letter-spacing:1px; padding:12px 0 4px; font-family:sans-serif; }
+
+.code-box { background:#060d1a; border:1px solid #2d6a4f; border-radius:10px; padding:10px 12px; font-size:11px; font-family:monospace; color:#52b788; word-break:break-all; line-height:1.5; max-height:90px; overflow-y:auto; margin-bottom:8px; margin-top:12px; user-select:all; }
+.hint { font-size:12px; color:#52b788; font-family:sans-serif; margin-top:8px; line-height:1.5; font-style:italic; }
+.sync-textarea { width:100%; background:#060d1a; border:1px solid #2d6a4f; border-radius:10px; color:#e8f5e9; padding:10px 12px; font-size:12px; font-family:monospace; resize:vertical; outline:none; }
+.err-msg { color:#e63946; font-size:12px; font-family:sans-serif; margin-top:6px; }
+
+/* PESO / CUERPO */
+.peso-tabs { display:flex; gap:6px; margin-bottom:16px; }
+.ptab { flex:1; background:#0b1a2e; border:1px solid #1b4332; border-radius:10px; padding:9px 6px; cursor:pointer; font-size:12px; font-family:sans-serif; color:#74c69d; text-align:center; }
+.ptab.on { background:#1b4332; border-color:#52b788; color:#b7e4c7; font-weight:700; }
+.peso-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px; }
+.stat-box { background:#0b1a2e; border:1px solid #1b4332; border-radius:14px; padding:14px 10px; text-align:center; }
+.stat-val { font-size:22px; font-weight:700; color:#b7e4c7; }
+.stat-lbl { font-size:11px; color:#74c69d; font-family:sans-serif; margin-top:3px; }
+.stat-unit { font-size:12px; color:#52b788; font-family:sans-serif; }
+.peso-form { background:#0b1a2e; border:1px solid #1b4332; border-radius:14px; padding:16px; margin-bottom:14px; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.form-field label { font-size:11px; color:#74c69d; font-family:sans-serif; display:block; margin-bottom:4px; }
+.form-field input { width:100%; background:#060d1a; border:1px solid #2d6a4f; border-radius:10px; color:#e8f5e9; padding:9px 12px; font-size:15px; font-family:sans-serif; outline:none; text-align:center; }
+.form-field input:focus { border-color:#52b788; }
+.form-field.full { grid-column:1/-1; }
+.chart-wrap { background:#0b1a2e; border:1px solid #1b4332; border-radius:14px; padding:16px; margin-bottom:14px; overflow:hidden; }
+.chart-title { font-size:12px; color:#74c69d; font-family:sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+.peso-row { display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid #1b4332; }
+.peso-fecha { font-size:12px; color:#74c69d; font-family:sans-serif; width:80px; flex-shrink:0; }
+.peso-kg { font-size:15px; font-weight:700; color:#b7e4c7; flex:1; }
+.peso-diff { font-size:12px; font-family:sans-serif; width:54px; text-align:right; flex-shrink:0; }
+.peso-nota { font-size:11px; color:#74c69d; font-style:italic; font-family:sans-serif; flex:2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.med-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+.med-input-wrap label { font-size:11px; color:#74c69d; font-family:sans-serif; display:block; margin-bottom:3px; }
+.med-input { width:100%; background:#060d1a; border:1px solid #2d6a4f; border-radius:8px; color:#e8f5e9; padding:8px 10px; font-size:15px; font-family:sans-serif; outline:none; text-align:center; }
+.med-input:focus { border-color:#52b788; }
+.med-hist-row { display:flex; align-items:flex-start; gap:8px; padding:10px 0; border-bottom:1px solid #1b4332; }
+.med-hist-fecha { font-size:12px; color:#74c69d; font-family:sans-serif; width:80px; flex-shrink:0; margin-top:2px; }
+.med-chips { display:flex; flex-wrap:wrap; gap:5px; flex:1; }
+.med-chip { background:#060d1a; border:1px solid #2d6a4f; border-radius:7px; padding:3px 8px; font-size:11px; font-family:sans-serif; }
+.med-chip span { color:#74c69d; }
+.med-chip strong { color:#52b788; }
+.foto-upload-area { border:2px dashed #2d6a4f; border-radius:14px; padding:28px; text-align:center; cursor:pointer; margin-bottom:14px; transition:border-color .2s; }
+.foto-upload-area:hover { border-color:#52b788; }
+.foto-upload-area p { font-family:sans-serif; font-size:13px; color:#74c69d; margin-top:8px; }
+.foto-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
+.foto-item { position:relative; border-radius:12px; overflow:hidden; border:1px solid #1b4332; cursor:pointer; }
+.foto-item img { width:100%; height:140px; object-fit:cover; display:block; }
+.foto-info { padding:6px 8px; background:#0b1a2e; }
+.foto-fecha { font-size:10px; color:#74c69d; font-family:sans-serif; }
+.foto-nota { font-size:11px; color:#b7e4c7; font-family:sans-serif; margin-top:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.foto-del { position:absolute; top:6px; right:6px; background:rgba(0,0,0,.6); border:none; color:#e63946; border-radius:50%; width:24px; height:24px; font-size:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+
+/* MODAL */
+.overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); align-items:flex-end; justify-content:center; z-index:100; }
+.overlay.active { display:flex; }
+.modal { background:#0b1a2e; border:1px solid #2d6a4f; border-radius:18px 18px 0 0; padding:22px; width:100%; max-width:700px; max-height:82vh; overflow-y:auto; }
+.modal-title { color:#b7e4c7; font-family:sans-serif; font-size:15px; font-weight:700; margin-bottom:6px; }
+.modal-sub { color:#74c69d; font-family:sans-serif; font-size:12px; margin-bottom:14px; }
+.swap-btn { border-radius:12px; padding:10px 14px; cursor:pointer; color:#b7e4c7; text-align:left; font-size:13px; font-family:sans-serif; font-weight:600; width:100%; display:block; margin-bottom:8px; border:1px solid; }
+.swap-ings { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.swap-ing { font-size:10px; background:#060d1a; padding:2px 6px; border-radius:4px; color:#74c69d; font-weight:400; }
+/* ingredient swap options */
+.ing-opt { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; cursor:pointer; margin-bottom:7px; border:1px solid; }
+.ing-opt-emoji { font-size:20px; }
+.ing-opt-name { flex:1; font-size:13px; font-family:sans-serif; color:#b7e4c7; font-weight:600; }
+.ing-opt-qty { font-size:12px; font-family:sans-serif; color:#52b788; font-weight:700; }
+.ing-opt-cat { font-size:10px; font-family:sans-serif; color:#74c69d; display:block; margin-top:1px; }
+
+nav { position:fixed; bottom:0; left:0; right:0; background:#060d1a; border-top:1px solid #1b4332; display:flex; z-index:50; }
+.nav-btn { flex:1; background:none; border:none; color:#52b788; padding:11px 0; cursor:pointer; font-size:11px; font-family:sans-serif; }
+.nav-btn.active { color:#b7e4c7; border-top:2px solid #52b788; font-weight:700; }
+#toast { display:none; position:fixed; bottom:78px; left:50%; transform:translateX(-50%); background:#2d6a4f; color:#b7e4c7; padding:9px 20px; border-radius:20px; font-size:13px; font-family:sans-serif; z-index:200; box-shadow:0 4px 20px rgba(0,0,0,.4); white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="v-plan"  class="page"></div>
+<div id="v-dia"   class="page hidden"></div>
+<div id="v-cesta" class="page hidden"></div>
+<div id="v-peso"  class="page hidden"></div>
+<div id="v-sync"  class="page hidden"></div>
+<div id="overlay" class="overlay" onclick="cerrarModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+<nav>
+  <button class="nav-btn active" id="nav-plan"  onclick="irA('plan')">📅 Plan</button>
+  <button class="nav-btn"        id="nav-cesta" onclick="irA('cesta')">🛒 Cesta</button>
+  <button class="nav-btn"        id="nav-peso"  onclick="irA('peso')">⚖️ Cuerpo</button>
+  <button class="nav-btn"        id="nav-sync"  onclick="irA('sync')">🔄 Sync</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// CATÁLOGO KETO — PROTEÍNAS Y ACOMPAÑAMIENTOS INTERCAMBIABLES
+// Dieta analizada: Cetogénica moderada con días de recarga (REFFED)
+// Pilares: alta proteína, grasas buenas, mínimos carbos (frutos rojos, verduras)
+// ═══════════════════════════════════════════════════════════════════════════
+
+// GRUPOS DE SUSTITUCIÓN — cada grupo = proteínas equivalentes intercambiables
+const PROTEINAS = {
+  pescado_blanco: {
+    label:"Pescado blanco", emoji:"🐟",
+    opts:[
+      {id:"merluza",    name:"Merluza",        qty:"250 gr", emoji:"🐟"},
+      {id:"bacalao",    name:"Bacalao fresco",  qty:"250 gr", emoji:"🐟"},
+      {id:"lubina",     name:"Lubina",          qty:"250 gr", emoji:"🐟"},
+      {id:"dorada",     name:"Dorada",          qty:"250 gr", emoji:"🐟"},
+      {id:"lenguado",   name:"Lenguado",        qty:"250 gr", emoji:"🐟"},
+      {id:"rape",       name:"Rape",            qty:"200 gr", emoji:"🐟"},
+      {id:"tilapia",    name:"Tilapia",         qty:"250 gr", emoji:"🐟"},
+    ]
+  },
+  pescado_azul: {
+    label:"Pescado azul / atún", emoji:"🐠",
+    opts:[
+      {id:"atun_fresco",  name:"Atún fresco",        qty:"200 gr", emoji:"🐠"},
+      {id:"sardinas",     name:"Sardinas frescas",   qty:"200 gr", emoji:"🐠"},
+      {id:"caballa",      name:"Caballa",            qty:"200 gr", emoji:"🐠"},
+      {id:"trucha",       name:"Trucha",             qty:"200 gr", emoji:"🐠"},
+    ]
+  },
+  carne_roja: {
+    label:"Carne roja", emoji:"🥩",
+    opts:[
+      {id:"entrecot",    name:"Entrecot",          qty:"200 gr", emoji:"🥩"},
+      {id:"ternera",     name:"Ternera filetes",   qty:"200 gr", emoji:"🥩"},
+      {id:"buey",        name:"Buey",              qty:"180 gr", emoji:"🥩"},
+      {id:"chuleton",    name:"Chuletón",          qty:"250 gr", emoji:"🥩"},
+      {id:"cerdo_lomo",  name:"Lomo de cerdo",     qty:"200 gr", emoji:"🥩"},
+      {id:"secreto",     name:"Secreto ibérico",   qty:"200 gr", emoji:"🥩"},
+      {id:"cordero",     name:"Costilla de cordero",qty:"200 gr",emoji:"🥩"},
+    ]
+  },
+  pollo_pavo: {
+    label:"Pollo / Pavo", emoji:"🍗",
+    opts:[
+      {id:"pechuga_pollo",  name:"Pechuga de pollo",  qty:"200 gr", emoji:"🍗"},
+      {id:"muslo_pollo",    name:"Muslo de pollo",    qty:"200 gr", emoji:"🍗"},
+      {id:"pechuga_pavo",   name:"Pechuga de pavo",   qty:"200 gr", emoji:"🍗"},
+      {id:"fiambre_pavo",   name:"Fiambre de pavo",   qty:"100 gr", emoji:"🍗"},
+      {id:"pollo_entero",   name:"Pollo asado",       qty:"200 gr", emoji:"🍗"},
+    ]
+  },
+  jamon_emb: {
+    label:"Jamón / Embutido ibérico", emoji:"🥓",
+    opts:[
+      {id:"jamon_iberico",  name:"Jamón ibérico",       qty:"80 gr",  emoji:"🥓"},
+      {id:"jamon_serrano",  name:"Jamón serrano",       qty:"80 gr",  emoji:"🥓"},
+      {id:"lomo_iberico",   name:"Lomo ibérico",        qty:"80 gr",  emoji:"🥓"},
+      {id:"cecina",         name:"Cecina de vaca",      qty:"80 gr",  emoji:"🥓"},
+      {id:"bacon",          name:"Bacon curado",        qty:"60 gr",  emoji:"🥓"},
+      {id:"txistorra",      name:"Txistorra",           qty:"70 gr",  emoji:"🥓"},
+    ]
+  },
+  huevos: {
+    label:"Huevos", emoji:"🥚",
+    opts:[
+      {id:"huevos_2",  name:"Huevos (2 uds)",  qty:"2 uds",  emoji:"🥚"},
+      {id:"huevos_3",  name:"Huevos (3 uds)",  qty:"3 uds",  emoji:"🥚"},
+      {id:"huevos_4",  name:"Huevos (4 uds)",  qty:"4 uds",  emoji:"🥚"},
+    ]
+  },
+  marisco: {
+    label:"Marisco", emoji:"🦐",
+    opts:[
+      {id:"mejillones",  name:"Mejillones",       qty:"400 gr", emoji:"🦐"},
+      {id:"gambas",      name:"Gambas peladas",   qty:"200 gr", emoji:"🦐"},
+      {id:"langostinos", name:"Langostinos",      qty:"200 gr", emoji:"🦐"},
+      {id:"almejas",     name:"Almejas",          qty:"300 gr", emoji:"🦐"},
+      {id:"calamar",     name:"Calamar",          qty:"200 gr", emoji:"🦐"},
+      {id:"pulpo",       name:"Pulpo cocido",     qty:"200 gr", emoji:"🦐"},
+    ]
+  },
+  queso_proteico: {
+    label:"Queso / Lácteo proteico", emoji:"🧀",
+    opts:[
+      {id:"cottage",      name:"Queso cottage",     qty:"250 gr", emoji:"🧀"},
+      {id:"queso_fresco", name:"Queso fresco",      qty:"150 gr", emoji:"🧀"},
+      {id:"queso_cabra",  name:"Queso de cabra",    qty:"100 gr", emoji:"🧀"},
+      {id:"mozzarella",   name:"Mozzarella",        qty:"125 gr", emoji:"🧀"},
+      {id:"ricotta",      name:"Ricotta",           qty:"150 gr", emoji:"🧀"},
+      {id:"queso_rallado",name:"Queso curado rallado",qty:"60 gr",emoji:"🧀"},
+    ]
+  },
+};
+
+// ACOMPAÑAMIENTOS KETO intercambiables por categoría
+const ACOMP = {
+  verdura_cocida: {
+    label:"Verdura cocida / caliente", emoji:"🥦",
+    opts:[
+      {id:"brocoli",     name:"Brócoli al vapor",   qty:"200 gr", emoji:"🥦"},
+      {id:"coliflor",    name:"Coliflor",           qty:"200 gr", emoji:"🥦"},
+      {id:"espinacas",   name:"Espinacas salteadas",qty:"150 gr", emoji:"🥦"},
+      {id:"acelgas",     name:"Acelgas",            qty:"150 gr", emoji:"🥦"},
+      {id:"judias_v",    name:"Judías verdes",      qty:"150 gr", emoji:"🥦"},
+      {id:"esparragos",  name:"Espárragos",         qty:"150 gr", emoji:"🥦"},
+      {id:"champi",      name:"Champiñones salteados",qty:"150 gr",emoji:"🍄"},
+      {id:"calabacin",   name:"Calabacín a la plancha",qty:"150 gr",emoji:"🥦"},
+      {id:"berenjena",   name:"Berenjena asada",    qty:"150 gr", emoji:"🥦"},
+    ]
+  },
+  verdura_cruda: {
+    label:"Ensalada / verdura cruda", emoji:"🥗",
+    opts:[
+      {id:"lechuga",     name:"Lechuga mixta",      qty:"100 gr", emoji:"🥗"},
+      {id:"rucula",      name:"Rúcula",             qty:"80 gr",  emoji:"🥗"},
+      {id:"canónigos",   name:"Canónigos",          qty:"80 gr",  emoji:"🥗"},
+      {id:"pepino",      name:"Pepino",             qty:"100 gr", emoji:"🥗"},
+      {id:"tomate",      name:"Tomate",             qty:"150 gr", emoji:"🍅"},
+      {id:"pimiento",    name:"Pimiento rojo",      qty:"100 gr", emoji:"🫑"},
+      {id:"apio",        name:"Apio",               qty:"100 gr", emoji:"🥗"},
+    ]
+  },
+  fruta_keto: {
+    label:"Fruta keto / frutos rojos", emoji:"🫐",
+    opts:[
+      {id:"frutos_rojos",  name:"Frutos rojos mix",     qty:"200 gr", emoji:"🫐"},
+      {id:"arandanos",     name:"Arándanos",            qty:"150 gr", emoji:"🫐"},
+      {id:"fresas",        name:"Fresas",               qty:"150 gr", emoji:"🍓"},
+      {id:"frambuesas",    name:"Frambuesas",           qty:"150 gr", emoji:"🫐"},
+      {id:"moras",         name:"Moras",               qty:"150 gr", emoji:"🫐"},
+      {id:"ciruela",       name:"Ciruela",             qty:"1 unidad",emoji:"🫐"},
+    ]
+  },
+  grasa_buena: {
+    label:"Grasa buena", emoji:"🥑",
+    opts:[
+      {id:"aguacate_medio",name:"Aguacate",            qty:"½ unidad",emoji:"🥑"},
+      {id:"aguacate_ent",  name:"Aguacate entero",    qty:"1 unidad", emoji:"🥑"},
+      {id:"aceitunas",     name:"Aceitunas",           qty:"50 gr",   emoji:"🫒"},
+      {id:"nueces",        name:"Nueces",              qty:"30 gr",   emoji:"🌰"},
+      {id:"almendras",     name:"Almendras",           qty:"30 gr",   emoji:"🌰"},
+      {id:"macadamia",     name:"Macadamia",           qty:"25 gr",   emoji:"🌰"},
+      {id:"aceite_oliva",  name:"Aceite de oliva virgen",qty:"1 cda", emoji:"🫒"},
+    ]
+  },
+  liquido_keto: {
+    label:"Líquido / caldo keto", emoji:"🍵",
+    opts:[
+      {id:"caldo_huesos",  name:"Caldo de huesos",      qty:"300 ml", emoji:"🍵"},
+      {id:"crema_verdura", name:"Crema de verduras s/patata",qty:"300 ml",emoji:"🍵"},
+      {id:"gazpacho",      name:"Gazpacho",             qty:"200 ml", emoji:"🥤"},
+      {id:"leche_coco",    name:"Leche de coco",        qty:"150 ml", emoji:"🥥"},
+    ]
+  },
+  carbos_recarga: {
+    label:"Carbohidrato recarga (día REFFED)", emoji:"🍠",
+    opts:[
+      {id:"boniato",       name:"Boniato asado",        qty:"400 gr", emoji:"🍠"},
+      {id:"patata_dulce",  name:"Patata dulce",         qty:"350 gr", emoji:"🍠"},
+      {id:"arroz_integral",name:"Arroz integral",       qty:"150 gr", emoji:"🍚"},
+      {id:"quinoa",        name:"Quinoa",               qty:"120 gr", emoji:"🍚"},
+      {id:"pan_sg",        name:"Pan sin gluten",       qty:"2 rebanadas",emoji:"🍞"},
+    ]
+  },
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// COMIDAS BASE — cada ingrediente tiene {item, qty, grupo?} 
+// Si tiene "grupo", el usuario puede cambiarlo por otro del mismo grupo
+// ═══════════════════════════════════════════════════════════════════════════
+
+const DESAYUNOS = [
+  { id:"b1", name:"Tortilla de huevos con queso y frutos rojos", ings:[
+    {item:"Huevos",              qty:"3 uds",   grupo:"huevos",        grupoKey:"proteina"},
+    {item:"Queso rallado",       qty:"50 gr",   grupo:"queso_proteico", grupoKey:"proteina"},
+    {item:"Aguacate",            qty:"½ unidad",grupo:"grasa_buena",   grupoKey:"acomp"},
+    {item:"Tomate a la plancha", qty:"1 unidad",grupo:"verdura_cruda",  grupoKey:"acomp"},
+    {item:"Frutos rojos",        qty:"200 gr",  grupo:"fruta_keto",    grupoKey:"acomp"},
+  ]},
+  { id:"b2", name:"Licuado de zanahoria con pescado y bacon", ings:[
+    {item:"Zanahorias",          qty:"2 uds",   grupo:"verdura_cocida", grupoKey:"acomp"},
+    {item:"Champiñones",         qty:"100 gr",  grupo:"verdura_cocida", grupoKey:"acomp"},
+    {item:"Bacon / txistorra",   qty:"60 gr",   grupo:"jamon_emb",     grupoKey:"proteina"},
+    {item:"Pescado blanco",      qty:"250 gr",  grupo:"pescado_blanco", grupoKey:"proteina"},
+  ]},
+  { id:"b3", name:"Caldo de hueso con pescado y cacao", ings:[
+    {item:"Caldo de huesos",         qty:"300 ml", grupo:"liquido_keto",  grupoKey:"acomp"},
+    {item:"Pescado blanco",          qty:"300 gr", grupo:"pescado_blanco",grupoKey:"proteina"},
+    {item:"Cacao puro",              qty:"56 gr",  grupo:null},
+  ]},
+  { id:"b4", name:"Pan sin gluten con jamón ibérico, aguacate y huevos", ings:[
+    {item:"Pan sin gluten",          qty:"2 rebanadas", grupo:"carbos_recarga",grupoKey:"acomp"},
+    {item:"Aguacate",                qty:"½ unidad",    grupo:"grasa_buena",  grupoKey:"acomp"},
+    {item:"Jamón ibérico",           qty:"80 gr",       grupo:"jamon_emb",    grupoKey:"proteina"},
+    {item:"Huevos",                  qty:"2 uds",       grupo:"huevos",       grupoKey:"proteina"},
+    {item:"Ciruela / frutos rojos",  qty:"1 unidad",    grupo:"fruta_keto",   grupoKey:"acomp"},
+  ]},
+  { id:"b5", name:"Tortilla grande con pollo y licuado", ings:[
+    {item:"Huevos",             qty:"4 uds",    grupo:"huevos",        grupoKey:"proteina"},
+    {item:"Aguacate",           qty:"½ unidad", grupo:"grasa_buena",   grupoKey:"acomp"},
+    {item:"Pechuga de pollo",   qty:"200 gr",   grupo:"pollo_pavo",    grupoKey:"proteina"},
+    {item:"Licuado de zanahoria",qty:"250 ml",  grupo:"liquido_keto",  grupoKey:"acomp"},
+  ]},
+  { id:"b6", name:"Yogur griego con proteína y frutos rojos", ings:[
+    {item:"Yogur griego 0%",    qty:"250 gr",   grupo:null},
+    {item:"Proteína en polvo",  qty:"30 gr",    grupo:null},
+    {item:"Frutos rojos",       qty:"150 gr",   grupo:"fruta_keto",    grupoKey:"acomp"},
+    {item:"Nueces",             qty:"30 gr",    grupo:"grasa_buena",   grupoKey:"acomp"},
+  ]},
+  { id:"b7", name:"Revuelto de setas con jamón ibérico", ings:[
+    {item:"Huevos",          qty:"3 uds",    grupo:"huevos",        grupoKey:"proteina"},
+    {item:"Setas",           qty:"150 gr",   grupo:"verdura_cocida", grupoKey:"acomp"},
+    {item:"Jamón ibérico",   qty:"80 gr",    grupo:"jamon_emb",     grupoKey:"proteina"},
+    {item:"Aguacate",        qty:"½ unidad", grupo:"grasa_buena",   grupoKey:"acomp"},
+    {item:"Frutos rojos",    qty:"150 gr",   grupo:"fruta_keto",    grupoKey:"acomp"},
+  ]},
+  { id:"b8", name:"Atún a la plancha con huevos y espinacas", ings:[
+    {item:"Atún fresco",     qty:"200 gr",   grupo:"pescado_azul",  grupoKey:"proteina"},
+    {item:"Huevos",          qty:"2 uds",    grupo:"huevos",        grupoKey:"proteina"},
+    {item:"Espinacas",       qty:"150 gr",   grupo:"verdura_cocida", grupoKey:"acomp"},
+    {item:"Aceite de oliva", qty:"1 cda",    grupo:"grasa_buena",   grupoKey:"acomp"},
+  ]},
+  { id:"b9", name:"Carne roja con huevos y aguacate", ings:[
+    {item:"Ternera / entrecot",qty:"180 gr",  grupo:"carne_roja",   grupoKey:"proteina"},
+    {item:"Huevos",            qty:"2 uds",   grupo:"huevos",       grupoKey:"proteina"},
+    {item:"Aguacate",          qty:"½ unidad",grupo:"grasa_buena",  grupoKey:"acomp"},
+    {item:"Frutos rojos",      qty:"150 gr",  grupo:"fruta_keto",   grupoKey:"acomp"},
+  ]},
+];
+
+const CENAS = [
+  { id:"d1", name:"Entrecot con huevos y crema de verduras", ings:[
+    {item:"Entrecot / carne roja",    qty:"200 gr", grupo:"carne_roja",    grupoKey:"proteina"},
+    {item:"Huevos",                   qty:"2 uds",  grupo:"huevos",        grupoKey:"proteina"},
+    {item:"Crema de verduras s/patata",qty:"300 ml",grupo:"liquido_keto",  grupoKey:"acomp"},
+    {item:"Frutos rojos",             qty:"200 gr", grupo:"fruta_keto",    grupoKey:"acomp"},
+  ]},
+  { id:"d2", name:"Keto wrap de queso cottage y pavo", ings:[
+    {item:"Queso cottage",   qty:"300 gr", grupo:"queso_proteico",grupoKey:"proteina"},
+    {item:"Fiambre de pavo", qty:"80 gr",  grupo:"pollo_pavo",    grupoKey:"proteina"},
+    {item:"Tomate cherry",   qty:"100 gr", grupo:"verdura_cruda",  grupoKey:"acomp"},
+    {item:"Brotes verdes",   qty:"50 gr",  grupo:"verdura_cruda",  grupoKey:"acomp"},
+  ]},
+  { id:"d3", name:"Mejillones con yogur de oveja y cacao", ings:[
+    {item:"Mejillones",       qty:"400 gr", grupo:"marisco",      grupoKey:"proteina"},
+    {item:"Jamón ibérico",    qty:"100 gr", grupo:"jamon_emb",    grupoKey:"proteina"},
+    {item:"Arándanos",        qty:"250 gr", grupo:"fruta_keto",   grupoKey:"acomp"},
+    {item:"Yogur de oveja",   qty:"250 gr", grupo:null},
+    {item:"Cacao puro",       qty:"56 gr",  grupo:null},
+    {item:"Proteína en polvo",qty:"15 gr",  grupo:null},
+  ]},
+  { id:"d4", name:"Ensalada de pollo con mozzarella y gazpacho", ings:[
+    {item:"Pechuga de pollo", qty:"200 gr", grupo:"pollo_pavo",   grupoKey:"proteina"},
+    {item:"Mozzarella",       qty:"80 gr",  grupo:"queso_proteico",grupoKey:"proteina"},
+    {item:"Lechuga mixta",    qty:"100 gr", grupo:"verdura_cruda", grupoKey:"acomp"},
+    {item:"Tomate",           qty:"1 unidad",grupo:"verdura_cruda",grupoKey:"acomp"},
+    {item:"Pimientos rojos",  qty:"½ unidad",grupo:"verdura_cruda",grupoKey:"acomp"},
+    {item:"Gazpacho",         qty:"200 ml", grupo:"liquido_keto",  grupoKey:"acomp"},
+  ]},
+  { id:"d5", name:"Pizzas de arroz con pechuga de pavo", ings:[
+    {item:"Láminas de papel de arroz",qty:"4 uds",  grupo:null},
+    {item:"Huevo",                    qty:"1 unidad",grupo:"huevos",       grupoKey:"proteina"},
+    {item:"Tomate frito",             qty:"100 ml",  grupo:null},
+    {item:"Pechuga de pavo",          qty:"60 gr",   grupo:"pollo_pavo",   grupoKey:"proteina"},
+    {item:"Mozzarella rallada",       qty:"30 gr",   grupo:"queso_proteico",grupoKey:"proteina"},
+    {item:"Calabacín",                qty:"¼ unidad",grupo:"verdura_cocida",grupoKey:"acomp"},
+    {item:"Tomate cherry",            qty:"5 uds",   grupo:"verdura_cruda", grupoKey:"acomp"},
+  ]},
+  { id:"d6", name:"Boniato asado con jamón y huevos (REFFED)", ings:[
+    {item:"Boniato",       qty:"400 gr", grupo:"carbos_recarga",grupoKey:"acomp"},
+    {item:"Jamón",         qty:"70 gr",  grupo:"jamon_emb",     grupoKey:"proteina"},
+    {item:"Huevos",        qty:"4 uds",  grupo:"huevos",        grupoKey:"proteina"},
+  ]},
+  { id:"d7", name:"Atún a la plancha con brócoli y aguacate", ings:[
+    {item:"Atún fresco",     qty:"200 gr", grupo:"pescado_azul",  grupoKey:"proteina"},
+    {item:"Brócoli",         qty:"200 gr", grupo:"verdura_cocida", grupoKey:"acomp"},
+    {item:"Aguacate",        qty:"½ unidad",grupo:"grasa_buena",  grupoKey:"acomp"},
+    {item:"Limón",           qty:"½ unidad",grupo:null},
+  ]},
+  { id:"d8", name:"Gambas salteadas con espinacas y queso", ings:[
+    {item:"Gambas peladas",  qty:"200 gr", grupo:"marisco",       grupoKey:"proteina"},
+    {item:"Espinacas",       qty:"150 gr", grupo:"verdura_cocida", grupoKey:"acomp"},
+    {item:"Queso de cabra",  qty:"80 gr",  grupo:"queso_proteico", grupoKey:"proteina"},
+    {item:"Aceite de oliva", qty:"1 cda",  grupo:"grasa_buena",   grupoKey:"acomp"},
+  ]},
+  { id:"d9", name:"Carne roja con ensalada y aceitunas", ings:[
+    {item:"Carne roja",      qty:"200 gr", grupo:"carne_roja",    grupoKey:"proteina"},
+    {item:"Rúcula",          qty:"80 gr",  grupo:"verdura_cruda",  grupoKey:"acomp"},
+    {item:"Aceitunas",       qty:"50 gr",  grupo:"grasa_buena",   grupoKey:"acomp"},
+    {item:"Tomate",          qty:"1 unidad",grupo:"verdura_cruda", grupoKey:"acomp"},
+  ]},
+  { id:"d10", name:"Pollo asado con champiñones y aguacate", ings:[
+    {item:"Pollo asado",      qty:"200 gr", grupo:"pollo_pavo",    grupoKey:"proteina"},
+    {item:"Champiñones",      qty:"150 gr", grupo:"verdura_cocida", grupoKey:"acomp"},
+    {item:"Aguacate",         qty:"½ unidad",grupo:"grasa_buena",  grupoKey:"acomp"},
+    {item:"Caldo de huesos",  qty:"200 ml", grupo:"liquido_keto",  grupoKey:"acomp"},
+  ]},
+];
+
+const POST = [
+  {item:"Proteína en polvo",qty:"30 gr",  grupo:null},
+  {item:"Creatina",         qty:"5 gr",   grupo:null},
+  {item:"Magnesio",         qty:"1 cápsula",grupo:null},
+  {item:"Vitamina B",       qty:"1 cápsula",grupo:null},
+];
+
+const DIAS=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+
+const MEDIDAS_DEF=[
+  {key:"cintura",label:"Cintura",emoji:"📏"},{key:"abdomen",label:"Abdomen",emoji:"📏"},
+  {key:"cadera",label:"Cadera",emoji:"📏"},{key:"pecho",label:"Pecho",emoji:"📏"},
+  {key:"brazo_d",label:"Brazo D",emoji:"💪"},{key:"brazo_i",label:"Brazo I",emoji:"💪"},
+  {key:"muslo_d",label:"Muslo D",emoji:"🦵"},{key:"muslo_i",label:"Muslo I",emoji:"🦵"},
+];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════════════════════════════════════
+
+let plan    = leer("dm_plan",    crearPlan());
+let cesta   = leer("dm_cesta",   []);
+let pesos   = leer("dm_pesos",   []);
+let pesoObj = leer("dm_pesoobj", {objetivo:null});
+let medidas = leer("dm_medidas", []);
+let fotos   = leer("dm_fotos",   []);
+// ingSwaps: {planKey: {ingIdx: {item,qty}}}  — overrides para ingredientes individuales
+let ingSwaps= leer("dm_ingswaps",{});
+
+let vistaActual="plan", pesoTab="peso", diaActual=null, cambioTarget=null, ingSwapTarget=null;
+
+function leer(k,fb){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):fb; }catch{ return fb; } }
+function guardar(){
+  localStorage.setItem("dm_plan",     JSON.stringify(plan));
+  localStorage.setItem("dm_cesta",    JSON.stringify(cesta));
+  localStorage.setItem("dm_pesos",    JSON.stringify(pesos));
+  localStorage.setItem("dm_pesoobj",  JSON.stringify(pesoObj));
+  localStorage.setItem("dm_medidas",  JSON.stringify(medidas));
+  localStorage.setItem("dm_ingswaps", JSON.stringify(ingSwaps));
+  try{ localStorage.setItem("dm_fotos",JSON.stringify(fotos)); }catch{ showToast("⚠️ Foto grande, no guardada"); }
+}
+function crearPlan(){
+  return Array.from({length:4},(_,s)=>Array.from({length:7},(_,d)=>{
+    const n=s*7+d;
+    return {n, desayuno:DESAYUNOS[n%DESAYUNOS.length].id, cena:CENAS[n%CENAS.length].id};
+  }));
+}
+
+function getD(id){ return DESAYUNOS.find(x=>x.id===id); }
+function getC(id){ return CENAS.find(x=>x.id===id); }
+function hoy(){ return new Date().toISOString().slice(0,10); }
+function fmtF(iso){ const[y,m,d]=iso.split("-"); return `${d}/${m}/${y}`; }
+function showToast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._t); t._t=setTimeout(()=>t.style.display="none",2500); }
+
+function irA(v){
+  ["plan","dia","cesta","peso","sync"].forEach(x=>{
+    document.getElementById("v-"+x).classList.toggle("hidden",x!==v);
+    const b=document.getElementById("nav-"+x); if(b) b.classList.toggle("active",x===v);
+  });
+  vistaActual=v;
+  if(v==="plan")  renderPlan();
+  if(v==="cesta") renderCesta();
+  if(v==="peso")  renderPeso();
+  if(v==="sync")  renderSync();
+  updateNavCesta();
+}
+function updateNavCesta(){ const p=cesta.filter(c=>!c.done).length; document.getElementById("nav-cesta").textContent=p>0?`🛒(${p})`:"🛒 Cesta"; }
+
+// Obtiene ingrediente con posible override
+function getIng(mealId, ingIdx, ingBase){
+  const k=`${mealId}_${ingIdx}`;
+  return ingSwaps[k] || ingBase;
+}
+
+// Construye lista de ingredientes efectivos para una comida
+function efectivosIng(meal){
+  return meal.ings.map((ing,i)=>({...ing, ...getIng(meal.id,i,{})}));
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CESTA
+// ═══════════════════════════════════════════════════════════════════════════
+
+function addToCesta(items){ items.forEach(({item,qty})=>{ if(!cesta.find(c=>c.name===item)) cesta.push({id:Date.now()+Math.random(),name:item,qty,done:false}); }); guardar(); updateNavCesta(); showToast("✓ Añadido a la cesta"); }
+function addDia(si,di){ const dia=plan[si][di]; const b=getD(dia.desayuno), d=getC(dia.cena); addToCesta([...efectivosIng(b),...efectivosIng(d),...POST]); }
+function addSemana(si){ const all=[]; plan[si].forEach(dia=>{ const b=getD(dia.desayuno),d=getC(dia.cena); all.push(...efectivosIng(b),...efectivosIng(d),...POST); }); addToCesta(all); }
+function toggleCesta(id){ cesta=cesta.map(c=>c.id==id?{...c,done:!c.done}:c); guardar(); renderCesta(); }
+function borrarItem(id){ cesta=cesta.filter(c=>c.id!=id); guardar(); renderCesta(); }
+function borrarChecked(){ cesta=cesta.filter(c=>!c.done); guardar(); renderCesta(); showToast("✓ Eliminados"); }
+function addManual(){ const inp=document.getElementById("add-input"); const val=inp.value.trim(); if(!val) return; cesta.push({id:Date.now(),name:val,qty:"",done:false}); inp.value=""; guardar(); renderCesta(); }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CAMBIO COMIDA ENTERA
+// ═══════════════════════════════════════════════════════════════════════════
+
+function abrirCambio(si,di,tipo){
+  cambioTarget={si,di,tipo};
+  const pool=tipo==="desayuno"?DESAYUNOS:CENAS, current=plan[si][di][tipo];
+  let html=`<div class="modal-title">Cambiar ${tipo==="desayuno"?"desayuno":"cena"} completo</div><div class="modal-sub">Elige otra combinación de plato</div>`;
+  pool.forEach(opt=>{ const sel=opt.id===current; html+=`<button class="swap-btn" style="background:${sel?"#2d6a4f":"#0b1a2e"};border-color:${sel?"#52b788":"#1b4332"}" onclick="hacerCambio('${opt.id}')">${sel?"✓ ":""}${opt.name}<div class="swap-ings">${opt.ings.map(i=>`<span class="swap-ing">${i.item}: ${i.qty}</span>`).join("")}</div></button>`; });
+  document.getElementById("modal-content").innerHTML=html;
+  document.getElementById("overlay").classList.add("active");
+}
+function hacerCambio(newId){ const {si,di,tipo}=cambioTarget; plan[si][di][tipo]=newId; guardar(); cerrarModal(); showToast("✓ Plato cambiado"); renderDia(); }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CAMBIO INGREDIENTE INDIVIDUAL
+// ═══════════════════════════════════════════════════════════════════════════
+
+function abrirIngSwap(mealId, ingIdx, grupoId){
+  ingSwapTarget={mealId, ingIdx, grupoId};
+  const catProt = PROTEINAS[grupoId];
+  const catAcomp = ACOMP[grupoId];
+  const cat = catProt || catAcomp;
+  if(!cat) return;
+  const currentOverride = ingSwaps[`${mealId}_${ingIdx}`];
+
+  let html=`<div class="modal-title">Cambiar ${cat.emoji} ${cat.label}</div><div class="modal-sub">Elige otro ingrediente de la misma categoría</div>`;
+  cat.opts.forEach(opt=>{
+    const sel = currentOverride ? currentOverride.item===opt.name : false;
+    html+=`<div class="ing-opt" style="background:${sel?"#2d6a4f":"#060d1a"};border-color:${sel?"#52b788":"#2d6a4f"}" onclick="aplicarIngSwap('${opt.id}','${opt.name}','${opt.qty}','${opt.emoji}')">
+      <span class="ing-opt-emoji">${opt.emoji}</span>
+      <div class="ing-opt-name">${opt.name}${sel?" ✓":""}
+        <span class="ing-opt-cat">${cat.label}</span>
+      </div>
+      <span class="ing-opt-qty">${opt.qty}</span>
+    </div>`;
+  });
+  html+=`<button class="btn-rojo" style="width:100%;margin-top:4px" onclick="resetIngSwap()">↩ Restaurar original</button>`;
+  document.getElementById("modal-content").innerHTML=html;
+  document.getElementById("overlay").classList.add("active");
+}
+
+function aplicarIngSwap(optId, name, qty, emoji){
+  const {mealId,ingIdx}=ingSwapTarget;
+  const k=`${mealId}_${ingIdx}`;
+  ingSwaps[k]={item:name, qty, emoji};
+  guardar(); cerrarModal(); showToast("✓ Ingrediente cambiado"); renderDia();
+}
+
+function resetIngSwap(){
+  const {mealId,ingIdx}=ingSwapTarget;
+  const k=`${mealId}_${ingIdx}`;
+  delete ingSwaps[k];
+  guardar(); cerrarModal(); showToast("↩ Restaurado"); renderDia();
+}
+
+function cerrarModal(e){ if(!e||e.target.id==="overlay") document.getElementById("overlay").classList.remove("active"); }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// RENDERS
+// ═══════════════════════════════════════════════════════════════════════════
+
+function renderPlan(){
+  let html=`<div class="hero"><div class="hero-emoji">🥑</div><div><div class="hero-title">Dieta Keto · Mensual</div><div class="hero-sub">Cetogénica con recarga · 4 semanas · 28 días</div></div></div>`;
+  plan.forEach((sem,si)=>{
+    html+=`<div class="sem-block"><div class="sem-row"><span class="sem-label">Semana ${si+1}</span><button class="btn-sm" onclick="addSemana(${si})">🛒 Semana</button></div><div class="grid7">`;
+    sem.forEach((dia,di)=>{ const b=getD(dia.desayuno),d=getC(dia.cena); html+=`<div class="dia-card" onclick="verDia(${si},${di})"><div class="dia-dia">${DIAS[di]}</div><div class="dia-num">Día ${dia.n+1}</div><div class="dia-pill">🌅 ${b?.name.split(" ").slice(0,3).join(" ")}…</div><div class="dia-pill">🌙 ${d?.name.split(" ").slice(0,3).join(" ")}…</div><div class="dia-ver">Ver →</div></div>`; });
+    html+=`</div></div>`;
+  });
+  document.getElementById("v-plan").innerHTML=html;
+}
+
+function verDia(si,di){ diaActual={si,di}; renderDia(); irA("dia"); }
+
+function buildIngList(meal){
+  let html=`<div class="ing-list">`;
+  meal.ings.forEach((ingBase,i)=>{
+    const over=ingSwaps[`${meal.id}_${i}`];
+    const ing={...ingBase,...(over||{})};
+    const emoji = over?.emoji || (ingBase.grupo ? (PROTEINAS[ingBase.grupo]||ACOMP[ingBase.grupo])?.opts[0]?.emoji||"🍽️" : "🍽️");
+    const canSwap = !!ingBase.grupo;
+    html+=`<div class="ing-row">
+      <span class="ing-emoji">${emoji}</span>
+      <div class="ing-text">
+        <div class="ing-name">${ing.item}${over?` <span style="font-size:10px;color:#e9c46a;font-family:sans-serif">✏️ modificado</span>`:""}
+        </div>
+        <div class="ing-qty">${ing.qty}</div>
+      </div>
+      ${canSwap?`<button class="ing-swap-btn swappable" onclick="abrirIngSwap('${meal.id}',${i},'${ingBase.grupo}')">⇄ Cambiar</button>`:`<span style="font-size:10px;color:#2d6a4f;font-family:sans-serif;padding:0 6px">fijo</span>`}
+    </div>`;
+  });
+  html+=`</div>`;
+  return html;
+}
+
+function renderDia(){
+  if(!diaActual) return;
+  const {si,di}=diaActual, dia=plan[si][di], b=getD(dia.desayuno), d=getC(dia.cena);
+  let html=`<button class="back-btn" onclick="irA('plan')">← Volver</button><div class="titulo">${DIAS[di]} · Día ${dia.n+1}</div><br>`;
+  [{label:"🌅 Desayuno / 1ª comida",meal:b,tipo:"desayuno"},{label:"🌙 Cena",meal:d,tipo:"cena"}].forEach(({label,meal,tipo})=>{
+    html+=`<div class="card">
+      <div class="card-header">
+        <span class="card-lbl">${label}</span>
+        <button class="btn-cambiar" onclick="abrirCambio(${si},${di},'${tipo}')">⇄ Cambiar plato</button>
+      </div>
+      <div class="meal-name">${meal?.name}</div>
+      <div style="font-size:11px;color:#52b788;font-family:sans-serif;margin-bottom:8px">Toca ⇄ en cada ingrediente para cambiarlo</div>
+      ${buildIngList(meal)}
+      <button class="btn-sm" onclick="addToCesta(efectivosIng(getD&&getC?${tipo==='desayuno'?`getD('${meal.id}')`:`getC('${meal.id}')`}:null)||[])">+ Añadir a cesta</button>
+    </div>`;
+  });
+  html+=`<div class="card"><div class="card-lbl">💊 Post entrenamiento (siempre)</div>
+    <div class="ing-list">${POST.map(p=>`<div class="ing-row"><span class="ing-emoji">💊</span><div class="ing-text"><div class="ing-name">${p.item}</div><div class="ing-qty">${p.qty}</div></div></div>`).join("")}</div>
+  </div>
+  <button class="btn-verde" onclick="addDia(${si},${di})">🛒 Añadir todo el día a la cesta</button>`;
+  document.getElementById("v-dia").innerHTML=html;
+  // fix botones añadir ingrediente individual
+  document.querySelectorAll("#v-dia .btn-sm[onclick*='getD&&getC']").forEach((btn,i)=>{
+    const tipo=i===0?"desayuno":"cena";
+    const mealId=tipo==="desayuno"?dia.desayuno:dia.cena;
+    btn.onclick=()=>{
+      const meal=tipo==="desayuno"?getD(mealId):getC(mealId);
+      addToCesta(efectivosIng(meal));
+    };
+  });
+}
+
+function renderCesta(){
+  const pend=cesta.filter(c=>!c.done), hecho=cesta.filter(c=>c.done);
+  let html=`<div class="titulo">🛒 Cesta de la Compra</div><div class="sub">${pend.length} pendientes · ${hecho.length} conseguidos</div><div class="add-row"><input class="add-input" id="add-input" placeholder="Añadir producto…" onkeydown="if(event.key==='Enter')addManual()"><button class="add-btn" onclick="addManual()">+</button></div>`;
+  if(!cesta.length) html+=`<div class="empty"><div style="font-size:48px;margin-bottom:8px">🛍️</div><div>La cesta está vacía</div></div>`;
+  pend.forEach(item=>{ html+=`<div class="cesta-row"><button class="chk" onclick="toggleCesta(${item.id})">☐</button><span class="cesta-name">${item.name}</span>${item.qty?`<span class="cesta-qty">${item.qty}</span>`:""}<button class="del-btn" onclick="borrarItem(${item.id})">✕</button></div>`; });
+  if(hecho.length){ html+=`<div class="divider">✓ Conseguidos</div>`; hecho.forEach(item=>{ html+=`<div class="cesta-row" style="opacity:.4"><button class="chk" style="color:#52b788" onclick="toggleCesta(${item.id})">☑</button><span class="cesta-name" style="text-decoration:line-through">${item.name}</span>${item.qty?`<span class="cesta-qty">${item.qty}</span>`:""}<button class="del-btn" onclick="borrarItem(${item.id})">✕</button></div>`; }); html+=`<button class="btn-rojo" onclick="borrarChecked()">Eliminar conseguidos</button>`; }
+  document.getElementById("v-cesta").innerHTML=html;
+  updateNavCesta();
+}
+
+// ── PESO / CUERPO ─────────────────────────────────────────────────────────
+
+function setPesoTab(t){ pesoTab=t; renderPeso(); }
+
+function drawChart(cid,data,labels,minY,maxY,obj){
+  const canvas=document.getElementById(cid); if(!canvas) return;
+  if(!data.length){ canvas.style.display="none"; return; }
+  canvas.style.display="block";
+  const ctx=canvas.getContext("2d");
+  const W=canvas.offsetWidth||canvas.parentElement.offsetWidth||640;
+  canvas.width=W; canvas.height=170;
+  const pad={t:16,r:16,b:34,l:40};
+  const w=W-pad.l-pad.r, h=170-pad.t-pad.b;
+  const n=data.length;
+  const xOf=i=>pad.l+(n===1?w/2:i*(w/(n-1)));
+  const yOf=v=>pad.t+h-((v-minY)/((maxY-minY)||1))*h;
+  ctx.clearRect(0,0,W,170);
+  for(let i=0;i<=4;i++){ const y=pad.t+i*(h/4); ctx.strokeStyle="#1b4332"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+w,y); ctx.stroke(); const val=(maxY-(i*(maxY-minY)/4)).toFixed(1); ctx.fillStyle="#52b788"; ctx.font="10px sans-serif"; ctx.textAlign="right"; ctx.fillText(val,pad.l-4,y+3); }
+  if(obj){ const oy=yOf(obj); ctx.strokeStyle="#e9c46a"; ctx.lineWidth=1.5; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(pad.l,oy); ctx.lineTo(pad.l+w,oy); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle="#e9c46a"; ctx.font="bold 10px sans-serif"; ctx.textAlign="left"; ctx.fillText("Obj "+obj,pad.l+4,oy-4); }
+  ctx.fillStyle="rgba(82,183,136,0.08)"; ctx.beginPath(); data.forEach((v,i)=>{ i===0?ctx.moveTo(xOf(i),yOf(v)):ctx.lineTo(xOf(i),yOf(v)); }); ctx.lineTo(xOf(n-1),pad.t+h); ctx.lineTo(pad.l,pad.t+h); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="#52b788"; ctx.lineWidth=2.5; ctx.setLineDash([]); ctx.beginPath(); data.forEach((v,i)=>{ i===0?ctx.moveTo(xOf(i),yOf(v)):ctx.lineTo(xOf(i),yOf(v)); }); ctx.stroke();
+  data.forEach((v,i)=>{ ctx.fillStyle="#52b788"; ctx.beginPath(); ctx.arc(xOf(i),yOf(v),4,0,Math.PI*2); ctx.fill(); ctx.fillStyle="#b7e4c7"; ctx.font="bold 10px sans-serif"; ctx.textAlign="center"; ctx.fillText(v,xOf(i),yOf(v)-8); if(n<=12||(i%(Math.ceil(n/8))===0)){ ctx.fillStyle="#74c69d"; ctx.font="9px sans-serif"; ctx.fillText(labels[i],xOf(i),170-pad.b+13); } });
+}
+
+function guardarPeso(){ const kg=parseFloat(document.getElementById("inp-kg").value); const fecha=document.getElementById("inp-fecha").value||hoy(); const nota=document.getElementById("inp-nota").value.trim(); if(isNaN(kg)||kg<=0){ showToast("⚠️ Peso inválido"); return; } pesos=pesos.filter(p=>p.fecha!==fecha); pesos.push({id:Date.now(),fecha,kg,nota}); pesos.sort((a,b)=>a.fecha.localeCompare(b.fecha)); document.getElementById("inp-kg").value=""; document.getElementById("inp-nota").value=""; guardar(); renderPeso(); showToast("✓ Peso guardado"); }
+function borrarPeso(id){ pesos=pesos.filter(p=>p.id!=id); guardar(); renderPeso(); }
+function guardarObjetivo(){ const v=parseFloat(document.getElementById("inp-objetivo").value); if(!isNaN(v)&&v>0){ pesoObj.objetivo=v; guardar(); renderPeso(); showToast("✓ Objetivo guardado"); } }
+function guardarMedidas(){ const fecha=document.getElementById("med-fecha").value||hoy(); const nota=document.getElementById("med-nota").value.trim(); const entry={id:Date.now(),fecha,nota}; let ok=false; MEDIDAS_DEF.forEach(m=>{ const v=parseFloat(document.getElementById("med-"+m.key)?.value); if(!isNaN(v)&&v>0){ entry[m.key]=v; ok=true; } }); if(!ok){ showToast("⚠️ Introduce al menos una medida"); return; } medidas=medidas.filter(m=>m.fecha!==fecha); medidas.push(entry); medidas.sort((a,b)=>a.fecha.localeCompare(b.fecha)); MEDIDAS_DEF.forEach(m=>{ const el=document.getElementById("med-"+m.key); if(el) el.value=""; }); document.getElementById("med-nota").value=""; guardar(); renderPeso(); showToast("✓ Medidas guardadas"); }
+function borrarMedida(id){ medidas=medidas.filter(m=>m.id!=id); guardar(); renderPeso(); }
+function abrirSelectorFoto(){ document.getElementById("foto-input").click(); }
+function onFotoSeleccionada(input){ const file=input.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=e=>{ const nota=prompt("Nota para esta foto (opcional):")||""; fotos.push({id:Date.now(),fecha:hoy(),nota,dataUrl:e.target.result}); guardar(); renderPeso(); showToast("✓ Foto guardada"); }; reader.readAsDataURL(file); input.value=""; }
+function borrarFoto(id){ if(!confirm("¿Eliminar foto?")) return; fotos=fotos.filter(f=>f.id!=id); guardar(); renderPeso(); }
+function verFoto(id){ const f=fotos.find(x=>x.id==id); if(!f) return; document.getElementById("modal-content").innerHTML=`<div class="modal-title">📸 ${fmtF(f.fecha)}${f.nota?" · "+f.nota:""}</div><img src="${f.dataUrl}" style="width:100%;border-radius:10px;margin-bottom:12px"><button class="btn-rojo" style="width:100%" onclick="borrarFoto(${f.id});cerrarModal()">🗑 Eliminar</button>`; document.getElementById("overlay").classList.add("active"); }
+
+function renderPeso(){
+  const sorted=[...pesos].sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const ult=sorted.length?sorted[sorted.length-1].kg:null, pri=sorted.length?sorted[0].kg:null;
+  const diff=(ult!==null&&pri!==null)?(ult-pri).toFixed(1):null, obj=pesoObj.objetivo;
+  const stats=`<div class="peso-stats"><div class="stat-box"><div class="stat-val">${ult??'–'}</div><div class="stat-unit">kg</div><div class="stat-lbl">Peso actual</div></div><div class="stat-box"><div class="stat-val" style="color:${diff===null?'#b7e4c7':parseFloat(diff)<0?'#52b788':'#e63946'}">${diff!==null?(parseFloat(diff)>0?'+':'')+diff:'–'}</div><div class="stat-unit">kg</div><div class="stat-lbl">Variación</div></div><div class="stat-box"><div class="stat-val" style="color:#e9c46a">${obj??'–'}</div><div class="stat-unit">kg</div><div class="stat-lbl">Objetivo</div></div></div>`;
+  const tabs=`<div class="peso-tabs"><button class="ptab${pesoTab==='peso'?' on':''}" onclick="setPesoTab('peso')">⚖️ Peso</button><button class="ptab${pesoTab==='medidas'?' on':''}" onclick="setPesoTab('medidas')">📏 Medidas</button><button class="ptab${pesoTab==='fotos'?' on':''}" onclick="setPesoTab('fotos')">📸 Fotos</button></div>`;
+  let c="";
+  if(pesoTab==="peso"){
+    c+=`<div class="card"><div class="card-lbl">🎯 Objetivo</div><div style="display:flex;gap:8px;margin-top:6px"><input class="add-input" id="inp-objetivo" type="number" step="0.1" placeholder="ej. 70" value="${obj||''}" style="font-size:16px;text-align:center"><button class="btn-sm" onclick="guardarObjetivo()">Guardar</button></div></div>`;
+    c+=`<div class="peso-form"><div class="card-lbl">📝 Registrar peso</div><div class="form-grid"><div class="form-field"><label>Peso (kg)</label><input id="inp-kg" type="number" step="0.1" placeholder="70.5"></div><div class="form-field"><label>Fecha</label><input id="inp-fecha" type="date" value="${hoy()}"></div><div class="form-field full"><label>Nota</label><input class="add-input" id="inp-nota" placeholder="ej. tras entreno" style="height:38px"></div></div><button class="btn-verde" style="margin-top:12px" onclick="guardarPeso()">✓ Guardar peso</button></div>`;
+    const minY=sorted.length?Math.floor(Math.min(...sorted.map(p=>p.kg))-2):0, maxY=sorted.length?Math.ceil(Math.max(...sorted.map(p=>p.kg))+2):100;
+    c+=`<div class="chart-wrap"><div class="chart-title">📈 Evolución del peso</div><canvas id="c-peso" style="${!sorted.length?'display:none':''}"></canvas>${!sorted.length?'<div style="text-align:center;padding:24px;color:#52b788;font-family:sans-serif;font-size:13px">Sin datos aún</div>':''}</div>`;
+    c+=`<div class="card"><div class="card-lbl">📋 Historial</div>`;
+    if(!sorted.length) c+=`<div style="color:#74c69d;font-family:sans-serif;font-size:13px;padding:8px 0">Sin registros</div>`;
+    else [...sorted].reverse().forEach((p,i,arr)=>{ const prev=arr[i+1]; const dif=prev?(p.kg-prev.kg).toFixed(1):null; const dc=dif===null?'':parseFloat(dif)<0?'#52b788':parseFloat(dif)>0?'#e63946':'#74c69d'; c+=`<div class="peso-row"><span class="peso-fecha">${fmtF(p.fecha)}</span><span class="peso-kg">${p.kg} kg</span><span class="peso-diff" style="color:${dc}">${dif===null?'–':(parseFloat(dif)>0?'+':'')+dif+' kg'}</span><span class="peso-nota">${p.nota||''}</span><button class="del-btn" onclick="borrarPeso(${p.id})">✕</button></div>`; });
+    c+=`</div>`;
+  }
+  if(pesoTab==="medidas"){
+    c+=`<div class="peso-form"><div class="card-lbl">📏 Registrar medidas (cm)</div><div class="med-grid" style="margin-top:10px">`;
+    MEDIDAS_DEF.forEach(m=>{ c+=`<div class="med-input-wrap"><label>${m.emoji} ${m.label}</label><input class="med-input" id="med-${m.key}" type="number" step="0.1" placeholder="ej. 80"></div>`; });
+    c+=`</div><div class="form-grid" style="margin-top:8px"><div class="form-field"><label>Fecha</label><input id="med-fecha" type="date" value="${hoy()}"></div><div class="form-field"><label>Nota</label><input class="add-input" id="med-nota" placeholder="opcional" style="height:38px"></div></div><button class="btn-verde" style="margin-top:12px" onclick="guardarMedidas()">✓ Guardar medidas</button></div>`;
+    ["cintura","abdomen","pecho","brazo_d"].forEach(key=>{ const pts=medidas.filter(m=>m[key]!=null).sort((a,b)=>a.fecha.localeCompare(b.fecha)); if(!pts.length) return; const vals=pts.map(p=>p[key]); c+=`<div class="chart-wrap"><div class="chart-title">📈 ${MEDIDAS_DEF.find(m=>m.key===key).label} (cm)</div><canvas id="c-med-${key}"></canvas></div>`; });
+    c+=`<div class="card"><div class="card-lbl">📋 Historial de medidas</div>`;
+    const ms=[...medidas].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+    if(!ms.length) c+=`<div style="color:#74c69d;font-family:sans-serif;font-size:13px;padding:8px 0">Sin registros</div>`;
+    else ms.forEach(m=>{ c+=`<div class="med-hist-row"><span class="med-hist-fecha">${fmtF(m.fecha)}</span><div class="med-chips">${MEDIDAS_DEF.filter(d=>m[d.key]!=null).map(d=>`<div class="med-chip"><span>${d.label}: </span><strong>${m[d.key]} cm</strong></div>`).join("")}${m.nota?`<div class="med-chip"><span style="font-style:italic">${m.nota}</span></div>`:""}</div><button class="del-btn" onclick="borrarMedida(${m.id})">✕</button></div>`; });
+    c+=`</div>`;
+  }
+  if(pesoTab==="fotos"){
+    c+=`<input type="file" id="foto-input" accept="image/*" style="display:none" onchange="onFotoSeleccionada(this)"><div class="foto-upload-area" onclick="abrirSelectorFoto()"><div style="font-size:40px">📸</div><p>Toca para añadir una foto de progreso</p><p style="font-size:11px;margin-top:4px">Se guarda en este dispositivo</p></div>`;
+    if(!fotos.length) c+=`<div class="empty"><div style="font-size:36px">🖼️</div><div style="margin-top:8px">Sin fotos de progreso aún</div></div>`;
+    else{ c+=`<div class="foto-grid">`; [...fotos].sort((a,b)=>b.fecha.localeCompare(a.fecha)).forEach(f=>{ c+=`<div class="foto-item" onclick="verFoto(${f.id})"><img src="${f.dataUrl}" loading="lazy"><div class="foto-info"><div class="foto-fecha">${fmtF(f.fecha)}</div><div class="foto-nota">${f.nota||'Sin nota'}</div></div><button class="foto-del" onclick="event.stopPropagation();borrarFoto(${f.id})">✕</button></div>`; }); c+=`</div>`; }
+  }
+  document.getElementById("v-peso").innerHTML=`<div class="titulo">⚖️ Control Corporal</div><div class="sub">Peso · Medidas · Fotos de progreso</div>`+stats+tabs+c;
+  setTimeout(()=>{
+    if(pesoTab==="peso"&&sorted.length){ const minY=Math.floor(Math.min(...sorted.map(p=>p.kg))-2),maxY=Math.ceil(Math.max(...sorted.map(p=>p.kg))+2); drawChart("c-peso",sorted.map(p=>p.kg),sorted.map(p=>fmtF(p.fecha)),minY,maxY,obj); }
+    if(pesoTab==="medidas"){ ["cintura","abdomen","pecho","brazo_d"].forEach(key=>{ const pts=medidas.filter(m=>m[key]!=null).sort((a,b)=>a.fecha.localeCompare(b.fecha)); if(!pts.length) return; const vals=pts.map(p=>p[key]); drawChart("c-med-"+key,vals,pts.map(p=>fmtF(p.fecha)),Math.floor(Math.min(...vals)-3),Math.ceil(Math.max(...vals)+3),null); }); }
+  },60);
+}
+
+// ── SYNC ──────────────────────────────────────────────────────────────────
+
+function exportar(){ try{ const raw=JSON.stringify({plan,cesta,pesos,pesoObj,medidas,fotos,ingSwaps,v:4}); document.getElementById("code-box").textContent=btoa(encodeURIComponent(raw)); document.getElementById("code-box").style.display="block"; document.getElementById("btn-copiar").style.display="block"; }catch{ showToast("⚠️ Error (código muy grande por fotos)"); } }
+function copiar(){ navigator.clipboard.writeText(document.getElementById("code-box").textContent).then(()=>showToast("✓ Copiado")).catch(()=>showToast("Selecciona el texto y usa Cmd+C")); }
+function importar(){ const txt=document.getElementById("imp-textarea").value.trim(); try{ const data=JSON.parse(decodeURIComponent(atob(txt))); if(!data.plan||!data.cesta) throw 0; plan=data.plan; cesta=data.cesta; if(data.pesos) pesos=data.pesos; if(data.pesoObj) pesoObj=data.pesoObj; if(data.medidas) medidas=data.medidas; if(data.fotos) fotos=data.fotos; if(data.ingSwaps) ingSwaps=data.ingSwaps; guardar(); document.getElementById("imp-textarea").value=""; showToast("✓ Datos importados"); irA("plan"); }catch{ document.getElementById("imp-error").textContent="Código inválido."; } }
+
+function renderSync(){
+  document.getElementById("v-sync").innerHTML=`<div class="titulo">🔄 Sincronizar</div><div class="sub">Transfiere plan, cesta, peso, medidas y fotos entre dispositivos.</div>
+  <div class="card"><div class="card-lbl">PASO 1 · Exportar</div><button class="btn-verde" onclick="exportar()">📤 Generar código</button><div id="code-box" class="code-box" style="display:none"></div><button id="btn-copiar" class="btn-copiar" style="display:none;margin-top:0" onclick="copiar()">📋 Copiar código</button><div class="hint">💡 Envíatelo por iMessage y pégalo en el otro dispositivo</div></div>
+  <div class="card" style="margin-top:12px"><div class="card-lbl">PASO 2 · Importar</div><textarea class="sync-textarea" id="imp-textarea" rows="4" placeholder="Pega el código aquí…"></textarea><div id="imp-error" class="err-msg"></div><button class="btn-verde" style="margin-top:10px" onclick="importar()">📥 Importar datos</button></div>
+  <div class="card" style="margin-top:12px;background:#060d1a"><div class="card-lbl">💡 Paso a paso</div><div class="sub" style="margin:0">1. Pulsa "Generar código" → "Copiar código"<br>2. Mándatelo por iMessage a ti mismo<br>3. En el otro dispositivo copia el código<br>4. Pégalo arriba y pulsa "Importar datos"</div></div>`;
+}
+
+// ═══ INIT ═════════════════════════════════════════════════════════════════
+renderPlan();
+updateNavCesta();
+</script>
+</body>
+</html>
